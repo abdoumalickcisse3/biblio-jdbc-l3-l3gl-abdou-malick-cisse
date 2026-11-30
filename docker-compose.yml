@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: biblio-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: biblio_l3
+      POSTGRES_USER: biblio
+      POSTGRES_PASSWORD: biblio
+    ports:
+      - "5433:5432"
+    volumes:
+      - biblio-data:/var/lib/postgresql/data
+      - ./sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U biblio -d biblio_l3"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  biblio-data:
